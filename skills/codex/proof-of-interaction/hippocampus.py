@@ -49,7 +49,7 @@ import embed as embmod
 
 WORD_RE = re.compile(r"[a-z0-9']+")
 
-# ---- v1.0.0 stem + synonym folding ------------------------------------------
+# ---- v3.15 stem + synonym folding ------------------------------------------
 # The stdlib tier cannot bridge synonymy, but it CAN fold morphology and the
 # skill's own domain vocabulary. Folding happens at BOTH index and query time,
 # so 'verifying integrity' hits rings that say 'verify' or 'tamper'. This
@@ -140,7 +140,7 @@ def _ring_terms(ring):
             terms |= set(str(q).lower().split())
     else:
         terms = set(_toks(_block_text(ring)))
-    # v1.0.0: index BOTH the verbatim term and its folded canon — verbatim-perfect
+    # v3.15: index BOTH the verbatim term and its folded canon — verbatim-perfect
     # recall is preserved; folding only widens the net.
     return terms | {fold(t) for t in terms}
 
@@ -314,7 +314,7 @@ class Hippocampus:
         self._load()
         scores = Counter()
         qtoks = set(_toks(query_text + " " + context))
-        qtoks |= {fold(t) for t in qtoks}   # v1.0.0 query-side folding (verbatim kept too)
+        qtoks |= {fold(t) for t in qtoks}   # v3.15 query-side folding (verbatim kept too)
         for t in qtoks:
             posting = self._postings.get(t)
             if not posting or len(posting) > self.DF_CAP:   # missing or non-selective -> skip

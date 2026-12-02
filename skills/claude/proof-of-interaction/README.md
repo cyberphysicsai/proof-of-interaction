@@ -18,7 +18,6 @@ Start a new Claude Code session so the skill list refreshes. Initialize a fresh
 chain inside the copied bundle:
 
 ```bash
-cd ~/.claude/skills/proof-of-interaction
 python3 timechain.py init --name Claude
 python3 timechain.py verify
 ```

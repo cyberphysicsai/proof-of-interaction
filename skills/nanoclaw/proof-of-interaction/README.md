@@ -18,7 +18,6 @@ Refresh NanoClaw's skill list, then initialize a fresh chain inside the copied
 bundle:
 
 ```bash
-cd /path/to/nanoclaw/skills/proof-of-interaction
 python3 timechain.py init --name NanoClaw
 python3 timechain.py verify
 ```

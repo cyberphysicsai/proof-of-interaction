@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Router — recall-first turn economics (v1.0.0).
+Router — recall-first turn economics (v3.13).
 
 DOCTRINE: wearing the skill is 100% and non-negotiable, and it must SAVE tokens,
 not spend them. The model is the FALLBACK, not the default. Every turn routes
@@ -41,7 +41,7 @@ sys.path.insert(0, str(SKILL_DIR))
 import telemetry as telem
 
 # PARTIAL requires this much lexical relevance mass across recalled rings.
-# v1.0.0: read THROUGH the calibrators registry — dream.calibrate_router owns
+# v3.15: read THROUGH the calibrators registry — dream.calibrate_router owns
 # these and adjusts them from route_regret evidence (bounded, sealed).
 try:
     import calibrators as _cal
@@ -113,7 +113,7 @@ def route(root: Path, query: str, context: str = "", top: int = 5) -> dict:
                                          or p.get("function") or json.dumps(p)[:300])
             # REAL relevance: content-word overlap between query and ring text
             # (rank-based pseudo-scores made every stray hit look strong — the
-            # v1.0.0 build test caught an interplanetary-protocol query routing
+            # v3.13 build test caught an interplanetary-protocol query routing
             # PARTIAL off junk hits).
             q = set(_toks(query))
             for i in idxs:
@@ -203,7 +203,7 @@ def cmd_route(args):
 
 
 def regret(root: Path, decision_ring: int, verdict: str, why: str = "") -> dict:
-    """v1.0.0: score a past routing decision so thresholds can LEARN.
+    """v3.15: score a past routing decision so thresholds can LEARN.
     verdict: 'over-replay'  (REPLAY/PARTIAL chosen but the answer was wrong/stale
                              -> floor too low),
              'over-model'   (MODEL chosen but the chain had it -> floor too high),

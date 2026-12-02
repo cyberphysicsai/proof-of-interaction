@@ -35,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 def _max_nudges():
-    """v1.0.0: env wins, else the calibrators registry (dream.calibrate_governor
+    """v3.15: env wins, else the calibrators registry (dream.calibrate_governor
     owns it), else 3. Read lazily so a calibration lands without restart."""
     env = os.environ.get("CT_ENFORCE_MAX_NUDGES")
     if env:
@@ -628,7 +628,7 @@ def cmd_user_prompt(data):
         text = ("[Proof of Interaction] DORMANT (paused): skip the self-model per-turn loop this "
                 "turn — answer from base judgment. (Resume via the skill's dormancy.py 'resume'.)")
     else:
-        # v1.0.0 governor escalation: unpaid seal debt from a prior turn turns the
+        # v3.15 governor escalation: unpaid seal debt from a prior turn turns the
         # advisory reminder into a structured obligation — seal or waive-with-reason.
         st = _load_state(root)
         debt = st.get("seal_debt")
@@ -718,7 +718,7 @@ def cmd_stop_check(data):
     # the governor — even if completion cleared the pointer.
     if not tar and sealed_this_turn:
         st["nudges"] = 0
-        st.pop("seal_debt", None)          # v1.0.0 governor: debt repaid
+        st.pop("seal_debt", None)          # v3.15 governor: debt repaid
         _record_stop_check(root, st, "allow", "sealed", start, head, save=False)
         _finish_turn(root, st, "adherence_satisfied",
                      {"audit_progress": False, "deep_progress": False,
@@ -827,7 +827,7 @@ def _bump_or_release(root, st, violation_event):
     BLOCK (still within the bounded budget); False if it should fail open (budget
     exhausted) so a model that genuinely cannot proceed is never trapped.
 
-    v1.0.0 governor: failing open is no longer free — the unmet obligation is
+    v3.15 governor: failing open is no longer free — the unmet obligation is
     recorded as SEAL DEBT carried to the NEXT turn, where cmd_user_prompt
     escalates from advisory to a structured demand (seal or explicitly waive).
     Adherence becomes closed-loop instead of exhortative."""
@@ -850,7 +850,7 @@ def _bump_or_release(root, st, violation_event):
 
 
 def cmd_waive(argv):
-    """v1.0.0: the honest escape hatch for seal debt. A turn that genuinely could
+    """v3.15: the honest escape hatch for seal debt. A turn that genuinely could
     not seal (pure tool-op, user interrupt) is WAIVED with a stated reason — the
     waiver is itself telemetry (auditable), so skipping the loop always leaves a
     trace: either a sealed ring, or a reasoned waiver. Silence is no longer free.
@@ -901,7 +901,7 @@ def cmd_session_start(data):
         verify_line = f"chain verifies: {'PASS' if ok else 'FAIL — investigate before sealing'}; "
     except Exception:
         pass
-    # v1.0.0 health line: surface neglect (red immune scan, stale index, undreamt
+    # v3.12 health line: surface neglect (red immune scan, stale index, undreamt
     # telemetry, overgrown registry, tampered registries) exactly where the agent
     # already looks. The 2026-07-03 self-audit found an 11-day-red immune scan
     # that nothing had ever surfaced.
@@ -916,7 +916,7 @@ def cmd_session_start(data):
                             " (run the skill's doctor.py for detail). ")
     except Exception:
         pass
-    # v1.0.0: overdue conjectures are scoring OBLIGATIONS — surfaced at turn 0
+    # v3.15: overdue conjectures are scoring OBLIGATIONS — surfaced at turn 0
     conjecture_line = ""
     try:
         import conjecture
@@ -927,7 +927,7 @@ def cmd_session_start(data):
                                + " (conjecture.py score <ring> confirmed|falsified|retired). ")
     except Exception:
         pass
-    # v1.0.0: living autobiography — lived identity loads beside the covenant
+    # v3.14: living autobiography — lived identity loads beside the covenant
     autobio_line = ""
     try:
         import autobiography

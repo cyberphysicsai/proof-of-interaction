@@ -157,7 +157,7 @@ class _VoyageEmbedder:
 
 def get_embedder(name="hashing", **kw):
     if name == "auto":
-        # v1.0.0 TIER LOGIC: use the best embedder actually importable, falling
+        # v3.15 TIER LOGIC: use the best embedder actually importable, falling
         # back cleanly — st (true semantics) > trained lens > hashing (stdlib).
         # The fingerprint seam makes tier switches SAFE: a bank built in another
         # vector space is rebuilt, never silently mixed.

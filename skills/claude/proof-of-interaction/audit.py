@@ -703,7 +703,7 @@ def build_parser():
     prp = sub.add_parser("report", parents=[common], help="audit report (refuses FINAL below 100%%)")
     prp.add_argument("--final", action="store_true", help="request a FINAL report (refused if incomplete or shallow)")
     prp.add_argument("--require-depth", action="store_true",
-                     help="require depth-complete (no shallow reviews). DEFAULT for --final since v1.0.0.")
+                     help="require depth-complete (no shallow reviews). DEFAULT for --final since v3.8.3.")
     prp.add_argument("--allow-shallow", action="store_true",
                      help="allow --final to pass with shallow reviews (explicit acknowledgment of incomplete reading)")
     prp.set_defaults(func=cmd_report)

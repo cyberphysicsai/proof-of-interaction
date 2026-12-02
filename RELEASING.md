@@ -4,19 +4,16 @@ One ordered checklist so the two distribution channels (in-repo `downloads/` zip
 and the GitHub release assets) use the same bytes. Build the zips **once** and
 use those exact files for **both** channels.
 
-`claude/` is canonical; the other four runtime bundles are synced from it.
+The five runtime bundles are generated from the corresponding bundles in the
+original Cypher Tempre repository. Each bundle retains the original runtime hooks
+and instructions with the Proof of Interaction terminology.
 
-1. **Bump version + changelog.** Edit `skills/claude/proof-of-interaction/VERSION`
-   and prepend a dated entry to `skills/claude/proof-of-interaction/CHANGELOG.md`.
+1. **Pin the release.** Update the original revision and distribution version in
+   `tools/sync_original_skill.py`.
 
-2. **Sync the canonical files to the four siblings** (codex, hermes, nanoclaw,
-   openclaw): the engine `*.py`, `SKILL.md`, `VERSION`, `CHANGELOG.md`, `AGENTS.md`,
-   the `*.sh` hooks, and `agents/proof-of-interaction-agent.md`. Preserve each runtime's own
-   `README.md`, `LICENSE`, `.clawhubignore`, and runtime-specific extras (codex's
-   `agents/openai.yaml` / `install_codex_hooks.py`, the openclaw plugin dirs, etc.).
-   Note: `shell` is declared in the **codex** bundle's `SKILL.md` only (its hook
-   installer uses it); the others stay shell-free so SkillSpector reports no
-   over-declaration.
+2. **Generate and verify the five bundles.** With the pinned original commit
+   available in a local checkout, run `python tools/sync_original_skill.py PATH`
+   and then `python tools/sync_original_skill.py PATH --check`.
 
 3. **Sync the live installs** you maintain (code only — never touch their `chain/`):
    `~/.claude/skills/...`, `~/.codex/skills/...`, `~/.openclaw/workspace/skills/...`.

@@ -41,7 +41,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-# v1.0.0: cross-process advisory lock for the seal critical section. Sealing reads the
+# v3.30.03: cross-process advisory lock for the seal critical section. Sealing reads the
 # head and then appends; without a lock two concurrent processes read the SAME head and
 # both append index head+1, producing duplicate indices and a chain that can never verify
 # again. Concurrent agent sessions sharing one chain hit this in practice.
@@ -57,7 +57,7 @@ except ImportError:
 GENESIS_PREV = "0" * 64
 POI_DIMENSIONS = ["coherence", "relevance", "novelty", "consistency", "depth", "covenant"]
 
-# Essence Covenant (generalized to plain virtue terms).
+# CODEX V3 Essence Covenant (generalized to plain virtue terms).
 DEFAULT_COVENANT = [
     "loving", "joyful", "peaceful", "patient", "kind",
     "good", "faithful", "gentle", "self-controlled",
@@ -476,7 +476,7 @@ class Timechain:
         return ring
 
     def _maybe_autoindex(self, ring):
-        """v1.0.0: keep the hippocampus at the chain head on every seal.
+        """v3.15: keep the hippocampus at the chain head on every seal.
         Incremental (O(new rings)); indexes the FULL chain history — no decay,
         no consolidation shortcuts — so recall over any ring stays verbatim.
         Disable with CT_AUTOINDEX=0 (e.g. bulk imports that reindex at the end)."""
@@ -488,7 +488,7 @@ class Timechain:
         except Exception:
             pass  # never let indexing failures block a seal
 
-    # ---- v1.0.0 checkpointed verification (O(tail) re-verify) ----
+    # ---- v3.14 checkpointed verification (O(tail) re-verify) ----
     CHECKPOINT_EVERY = 500
 
     def _ckpt_path(self):
@@ -745,7 +745,7 @@ def cmd_seal(args):
 def cmd_verify(args):
     tc = Timechain(args.root)
     ok, report = tc.verify_fast() if getattr(args, "fast", False) else tc.verify()
-    # v1.0.0: registries are INSIDE the integrity perimeter — check the live
+    # v3.12: registries are INSIDE the integrity perimeter — check the live
     # registry hashes against the latest sealed epoch ring (best-effort import
     # so a stripped-down deployment without epochs.py still verifies rings).
     try:
@@ -819,7 +819,7 @@ def build_parser():
 
     pv = sub.add_parser("verify", parents=[common], help="walk and verify the whole chain")
     pv.add_argument("--fast", action="store_true",
-                    help="O(tail) verify from the newest checkpoint (v1.0.0)")
+                    help="O(tail) verify from the newest checkpoint (v3.14)")
     pv.set_defaults(func=cmd_verify)
 
     pl = sub.add_parser("log", parents=[common], help="print the chain")

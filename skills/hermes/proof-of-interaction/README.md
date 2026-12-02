@@ -18,7 +18,6 @@ Refresh Hermes's skill list, then initialize a fresh chain inside the copied
 bundle:
 
 ```bash
-cd /path/to/hermes/skills/proof-of-interaction
 python3 timechain.py init --name Hermes
 python3 timechain.py verify
 ```

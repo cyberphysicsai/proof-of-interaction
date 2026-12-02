@@ -1,21 +1,21 @@
 # Proof of Interaction Dashboard Downloads
 
 These files contain the Proof of Interaction runtime skills and optional local
-Timechain dashboard. All runtime packages are v1.0.0 and start without a chain.
+Timechain dashboard. The five runtime packages are v1.0.1 and start without a chain.
 
 - `proof-of-interaction-static-site.zip` is the static site bundle for Hostinger
   `public_html`.
 - `proof-of-interaction-dashboard-local-bridge.zip` is the local bridge
   package users run on their own machines.
-- `proof-of-interaction-claude-skill-v1.0.0.zip` is the Claude Code skill bundle with
+- `proof-of-interaction-claude-skill-v1.0.1.zip` is the Claude Code skill bundle with
   lifecycle hooks.
-- `proof-of-interaction-codex-skill-v1.0.0.zip` is the Codex skill bundle with
+- `proof-of-interaction-codex-skill-v1.0.1.zip` is the Codex skill bundle with
   the Codex lifecycle hook installer and reviewable hook template.
-- `proof-of-interaction-openclaw-skill-v1.0.0.zip` is the OpenClaw skill bundle with
+- `proof-of-interaction-openclaw-skill-v1.0.1.zip` is the OpenClaw skill bundle with
   native plugin enforcement and explicit mark/seal/stop-check fallback.
-- `proof-of-interaction-hermes-skill-v1.0.0.zip` is the Hermes skill bundle with
+- `proof-of-interaction-hermes-skill-v1.0.1.zip` is the Hermes skill bundle with
   explicit Hermes self-enforcement instructions and subagent definition.
-- `proof-of-interaction-nanoclaw-skill-v1.0.0.zip` is the NanoClaw skill bundle.
+- `proof-of-interaction-nanoclaw-skill-v1.0.1.zip` is the NanoClaw skill bundle.
 - `proof-of-interaction-smol-lm-skill-v1.0.0.zip` is the experimental
   **Smol LM Version** controller packet. It requires one of the normal runtime engines
   and gates tiny-model drafts behind verified Timechain receipts before release.

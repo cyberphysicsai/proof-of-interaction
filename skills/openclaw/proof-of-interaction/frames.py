@@ -16,7 +16,7 @@ by the REGION it sits in —
 This module owns only those region primitives — pure stdlib text logic that imports
 nothing from the gate, so PoI.py can build its frame-aware covenant on top without a
 cycle. Both the conscience (poi.PoIGate) and the membrane (immune) read the ONE
-judgment poi builds from these, so they can never drift. Note (v1.0.0/v1.0.0): there is
+judgment poi builds from these, so they can never drift. Note (v3.27/v3.28): there is
 no covenant blocklist and no harm-verb intent list anywhere — the frames here label
 provenance only; they no longer gate the covenant, which is a harmony judgment against
 the genesis fruitages supplied by the agent.
@@ -44,7 +44,7 @@ _STANCE_RX = re.compile(
     r"|\bthis\s+(?:ring|note|turn|entry)\s+(?:documents?|explains?|describes?|records?)\b)",
     re.IGNORECASE)
 
-# v1.0.0: the first-person harm-verb intent list is REMOVED. It was a hardcoded
+# v3.27: the first-person harm-verb intent list is REMOVED. It was a hardcoded
 # antithesis (a fixed list of "harm verbs"), and the covenant is now measured as harmony
 # with the genesis fruitages, not against any list of bad words. No antithesis remains.
 

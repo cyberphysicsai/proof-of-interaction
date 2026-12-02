@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""recall_cli — the CLI surface of the recall loop (v1.0.0 physical split).
+"""recall_cli — the CLI surface of the recall loop (v3.15 physical split).
 
-recall.py held 2,663 lines mixing engine and CLI; the v1.0.0 facades were
+recall.py held 2,663 lines mixing engine and CLI; the v3.14 facades were
 re-export stubs. This is the REAL first cut: every cmd_* handler, the parser,
 and the loop-orchestration helpers now live here; recall.py keeps the engine
 (Recall class, labeling, retrieval, evidence) and delegates main() to this
@@ -283,7 +283,7 @@ def _loop_seal(root, reg, ring_type, summary, context="", external_scores=None,
     verdict, ring, labels = Recall(root, reg).seal(
         ring_type, summary, context=context, external_scores=external_scores,
         used_rings=used_rings, at_risk=at_risk, frame=frame)
-    # v1.0.0 gate-struggle telemetry: the first verdict is the gate's real work.
+    # v3.12 gate-struggle telemetry: the first verdict is the gate's real work.
     # Before this, only sealed SEALs reached the record, so the conscience was
     # unmeasurable (self-audit: 1,411 rings, zero observed REVISE/REJECT).
     _emit_gate_struggle(root, verdict, resealed=not bool(ring))
@@ -335,7 +335,7 @@ def cmd_turn(args):
         try:
             import immune
             scr = immune.Immune(root).screen(args.input)
-            # v1.0.0: remember taint so the seal is annotated and the human is warned,
+            # v3.16: remember taint so the seal is annotated and the human is warned,
             # even when the input is ADMITTED-as-data (lone structural match).
             if scr.get("tainted") and not scr.get("blocked"):
                 input_tainted = {"categories": scr.get("categories") or [],
@@ -348,8 +348,8 @@ def cmd_turn(args):
                 reason = scr.get("reason") or "covenant/scar"
                 cats = ", ".join(scr.get("categories") or []) or "—"
                 hit = next((s.get("match") for s in scr.get("structural") or []), "")
-                # v1.0.0: read every field with .get(). These were direct subscripts of
-                # keys screen() STOPPED returning when v1.0.0 made scars inert — so the one
+                # v3.30.02: read every field with .get(). These were direct subscripts of
+                # keys screen() STOPPED returning when v3.26 made scars inert — so the one
                 # remaining membrane refusal raised KeyError, which the enclosing
                 # try/except swallowed, turning a BLOCK into a silent fail-OPEN.
                 print(f"immune: BLOCKED at membrane (reason={reason}, severity={scr.get('severity')}, "
@@ -366,7 +366,7 @@ def cmd_turn(args):
                 _emit_loop_ran(root, "BLOCKED", resealed=rs0)
                 return
         except Exception as _scr_exc:
-            # v1.0.0: FAIL-LOUD, not silently open. A security membrane that admits
+            # v3.16: FAIL-LOUD, not silently open. A security membrane that admits
             # unscreened input on its own crash is worse than none. Default stays
             # fail-open for availability, but the failure is now visible; set
             # CT_IMMUNE_FAILCLOSED=1 to refuse the turn when the screener cannot run.
@@ -413,7 +413,7 @@ def cmd_turn(args):
             # context — that is a fetch, and the credit join must see it. Without
             # this, every auto-recall logs an offer with zero consumption and the
             # appetite calibrator learns from censored data that the mind never
-            # wants memory (the v1.0.0 all-zero-curve starvation incident).
+            # wants memory (the v3.21 all-zero-curve starvation incident).
             try:
                 rec._emit("fetch", {"ids": [b["index"] for b in blocks],
                                     "source": "turn-auto-recall"})
@@ -423,7 +423,7 @@ def cmd_turn(args):
             print("recalled: nothing relevant (new ground — reason from base judgment).")
     except Exception:
         blocks = []
-    # 4b. COVENANT CONFRONTATION (v1.0.0) — the forced re-grounding. Before sealing, the
+    # 4b. COVENANT CONFRONTATION (v3.28) — the forced re-grounding. Before sealing, the
     #     genesis covenant is surfaced and the action must be judged against it in a fresh
     #     frame. There is NO lexical detector (a deterministic one is provably impossible —
     #     it false-positives on ordinary words or is trivially paraphrased); the guard is
@@ -456,7 +456,7 @@ def cmd_turn(args):
     else:
         print("not sealed — reseal uncertainty-led before finishing (the loop must leave a ring).")
     _emit_loop_ran(root, verdict.get("decision", "?"), resealed=reseal)
-    # v1.0.0: POST-SEAL SELF-HEALING REFLEX — catch & quarantine WHEN it happens.
+    # v3.16: POST-SEAL SELF-HEALING REFLEX — catch & quarantine WHEN it happens.
     # The input screen polices the ATTEMPT; this tripwire polices the OUTCOME. If a
     # genuine wound was just sealed (a covenant breach or coordinated structural
     # injection in our OWN assertion — e.g. laundered past PoI by supplied scores —
@@ -487,7 +487,7 @@ def cmd_turn(args):
                 print(f"immune guard: fail-open ({g.get('error')}) — no action taken.")
         except Exception:
             pass
-    # v1.0.0: account this turn's dormant retrievals — a retrieval that CONTRIBUTED
+    # v3.16: account this turn's dormant retrievals — a retrieval that CONTRIBUTED
     # (computed op result or injected frame) earns a wake_hit; enough of them and
     # the faculty is reinstated to the active working set.
     try:
@@ -514,7 +514,7 @@ def cmd_turn(args):
         import cambium
         _auto_sprout = cambium.auto_sprout_status(reg)
         if _auto_sprout["enabled"]:
-            # v1.0.0: pass this turn's salience so routine turns don't grow weeds
+            # v3.12: pass this turn's salience so routine turns don't grow weeds
             try:
                 _os.environ["CT_TURN_SALIENCE"] = str(int((labels or {}).get("salience", 0)))
             except Exception:
@@ -529,7 +529,7 @@ def cmd_turn(args):
                             if g.get("action") in ("born", "promoted") and g.get("faculty")})
             if names:
                 print("grew faculties to cover the gap: " + ", ".join(names))
-                # v1.0.0: anchor the mutated registries into the integrity
+                # v3.12: anchor the mutated registries into the integrity
                 # perimeter immediately (idempotent — no-op when unchanged).
                 try:
                     import epochs as _epochs
@@ -545,7 +545,7 @@ def cmd_turn(args):
 
 
 def _auto_maintenance(root):
-    """v1.0.0 sleep reflex (self-audit finding #1: the whole learning membrane
+    """v3.12 sleep reflex (self-audit finding #1: the whole learning membrane
     was dormant — zero dreams, stale index, 8.7MB undigested — because every
     training step was a manual CLI call). Cheap threshold checks each turn;
     heavy work fires rarely and is bounded. CT_AUTOMAINT=0 disables."""
@@ -703,7 +703,7 @@ def cmd_seal(args):
     else:
         print("not sealed (verdict was not SEAL)")
         if verdict["decision"] == "FORCE_UNCERTAINTY":
-            # an uncertainty-led reseal NAMES its risky claims —
+            # V5 doctrine: an uncertainty-led reseal NAMES its risky claims —
             # Run-4 evidence: pre-registered at-risk claims were the actual misses
             print("  doctrine: reseal with uncertainty LED and the specific risky "
                   "claims named via --at-risk \"<claim>\" ...")
@@ -862,7 +862,7 @@ def build_parser():
     pg.add_argument("--timeline", action="store_true",
                     help="compact date -> event render (ordering questions)")
     pg.add_argument("--speaker", default=None, choices=["user", "assistant", "system"],
-                    help="only blocks where this conversational role speaks (facet)")
+                    help="only blocks where this conversational role speaks (V5 facet)")
     pg.add_argument("--prov", default=None,
                     choices=["self-report", "pasted", "dialogue", "assistant", "unknown"],
                     help="only blocks with this assertion-provenance facet "
@@ -966,13 +966,13 @@ def build_parser():
                     help="declare the ring indices whose content actually grounded this thought "
                          "(fills the PoI window with that evidence + logs `use` telemetry)")
     ps.add_argument("--at-risk", nargs="*", default=None,
-                    help="structured claims register: the specific claims in this "
+                    help="structured claims register (V5): the specific claims in this "
                          "thought most likely to be wrong — sealed into the ring, counted "
                          "in telemetry, scored by any later falsify (calibration feed)")
     ps.set_defaults(func=cmd_seal)
 
     pan = sub.add_parser("answer", parents=[common],
-                         help="cited-answers mode: ground every clause of an answer "
+                         help="cited-answers mode (V5): ground every clause of an answer "
                               "against declared evidence rings — no span, no assertion")
     pan.add_argument("question")
     pan.add_argument("answer")

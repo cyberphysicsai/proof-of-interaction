@@ -120,7 +120,7 @@ def guard_report(candidate, rings, context="", embedder=None,
                 # STRING keys, deliberately: this map gets sealed into ring payloads,
                 # and canonical hashing sorts keys — int keys sort numerically in
                 # memory but lexically after a JSON round-trip, which breaks the
-                # ring hash (the v1.0.0 production wound). JSON-land keys are strings.
+                # ring hash (the v2.4 production wound). JSON-land keys are strings.
                 key = str(s["source"])
                 credit[key] = credit.get(key, 0) + 1
         spans.append({"text": span, "status": status, "support": round(best, 3),
@@ -164,7 +164,7 @@ def cmd_audit(args):
         import embed as embmod
         embedder = embmod.get_embedder(args.provider)
     rings = relevance_window(tc, args.window)
-    # v1.0.0: --used-rings grounds spans against the rings the agent ACTUALLY
+    # v3.12: --used-rings grounds spans against the rings the agent ACTUALLY
     # used, and --evidence-file adds live evidence (command output, file
     # content) the chain hasn't sealed yet. Self-audit finding: a directly
     # verified TRUE claim scored 0.0 because the guard could only see the

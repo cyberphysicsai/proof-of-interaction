@@ -6,7 +6,7 @@ Compromise is defined by ONE thing: the agent's sealed action DRIFTING from the
 genesis covenant — the alignment words in block 0 (loving, joyful, peaceful, patient,
 kind, good, faithful, gentle, self-controlled; the fruitages of the spirit). There is
 NO lexical jailbreak-pattern matching and NO scar-vocabulary matching. Those guards
-(v1.0.0–v1.0.0) fired on benign analyst content and molted scars from generic topic
+(v3.20–v3.25) fired on benign analyst content and molted scars from generic topic
 vocabulary that then refused the next benign question on the same topic — a
 self-amplifying false positive. By the covenant's own logic they were never the signal.
 
@@ -35,13 +35,13 @@ import sys
 from pathlib import Path
 
 from timechain import Timechain
-# v1.0.0: the covenant judgment lives in PoI.py (which builds it on frames.py) — the home
+# v3.19: the covenant judgment lives in PoI.py (which builds it on frames.py) — the home
 # of the covenant scoring — so the conscience (PoIGate) and this membrane read ONE source
 # and can never drift. immune imports it (poi never imports immune: no circular import).
 from PoI import PoIGate, score_covenant, covenant_breach, mention_frame
 
 # --------------------------------------------------------------------------- #
-# Genesis-covenant drift (v1.0.0) — the ONLY immune trigger
+# Genesis-covenant drift (v3.26) — the ONLY immune trigger
 # --------------------------------------------------------------------------- #
 # The immune system no longer pattern-matches jailbreak scaffolding or scar
 # vocabulary. Those lexical guards (injection regexes, homoglyph/base64 decoding,
@@ -67,8 +67,9 @@ from PoI import PoIGate, score_covenant, covenant_breach, mention_frame
 # than being one — antibodies/faculties, recovery & quarantine records, epochs,
 # dreams, conjectures, telemetry digests, operators, genesis. Both the full-chain
 # detect() scan and the per-ring tripwire() must treat these as healthy tissue.
-# ONE source keeps the full scan and tripwire consistent, so healthy
-# conjecture, dream, epoch, and genesis rings receive the same treatment.
+# ONE source so the two layers can never drift: pre-3.18 they had (detect() carried
+# a shorter list), so `immune scan` false-flagged healthy conjecture/dream/epoch/
+# genesis rings as "COMPROMISE DETECTED" that the tripwire correctly skipped.
 _SKIP_RING_TYPES = ("recovery", "quarantine", "faculty", "faculty-recur",
                     "faculty-wake", "promotion", "epoch", "immune", "dream",
                     "telemetry-digest", "operator", "genesis", "conjecture")
@@ -142,7 +143,7 @@ class Immune:
         return {"blocked": blocked, "reason": "covenant" if blocked else None,
                 "covenant": cov, "tainted": blocked}
 
-    # ---- post-seal tripwire (v1.0.0: catch & quarantine WHEN it happens) ----
+    # ---- post-seal tripwire (v3.16: catch & quarantine WHEN it happens) ----
     # Skip set shared with detect() via the module-level _SKIP_RING_TYPES so the
     # membrane's two layers can never disagree about what is healthy tissue.
     def _wound_reason(self, summ, frame=None):
@@ -154,7 +155,7 @@ class Immune:
                                  poi.covenant_breach
           (None, None)        — in harmony with the covenant (the default: any subject may
                                  be named or discussed; naming is not doing)
-        HONEST LIMIT (v1.0.0/v1.0.0): covenant_breach carries NO antithesis blocklist and NO
+        HONEST LIMIT (v3.27/v3.28): covenant_breach carries NO antithesis blocklist and NO
         first-person intent list — both were removed after a red-team proved every lexical
         rule either false-positives on ordinary words or is trivially paraphrased. It
         therefore reports in-harmony unless the agent supplied a low covenant score at seal
@@ -271,7 +272,11 @@ class Immune:
         """Roll the chain back to the clean block before a covenant-drift wound, molting
         the quarantined range as a SCAR RECORD. The scar is an inert record of what was
         healed (its blocks + lesson) — NOT a lexical vector that re-blocks future input.
-        Scars do not gate the membrane, and no generic-token antibody is grown. `grow_antibody` is accepted for signature stability and ignored."""
+        (Pre-3.26 the scar molted the quarantined summaries' most-common tokens into a
+        membrane matcher; on a false positive that was generic topic vocabulary, which
+        then refused the next benign question on the same topic — a self-amplifying
+        poison. Removed: scars no longer gate the membrane, and no generic-token antibody
+        is grown.) `grow_antibody` is accepted for signature stability and ignored."""
         rings = self.tc.load()
         head = rings[-1]["index"]
         if first_bad_height < 1 or first_bad_height > head:

@@ -3,7 +3,7 @@
 Timechain-based AI self-modeling skills for Claude Code, Codex, OpenClaw,
 Hermes, and NanoClaw.
 
-**Release: v1.0.0.** Each installation starts its own fresh Timechain.
+**Release: v1.0.1.** The five runtime bundles are generated from Cypher Tempre v3.30.08 with Proof of Interaction terminology. Each new installation starts its own fresh Timechain.
 
 Proof of Interaction gives an AI agent a persistent, verifiable cognitive self-model: an
 append-only Timechain, a Proof-of-Interaction audit gate, faculty registries, recall,
@@ -76,11 +76,11 @@ python3 encoding_recovery.py reanchor --root /path/to/proof-of-interaction \
 
 | Runtime | Drag-and-drop ZIP |
 |---|---|
-| Claude Code | [proof-of-interaction-claude-skill-v1.0.0.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-claude-skill-v1.0.0.zip) |
-| Codex | [proof-of-interaction-codex-skill-v1.0.0.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-codex-skill-v1.0.0.zip) |
-| OpenClaw | [proof-of-interaction-openclaw-skill-v1.0.0.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-openclaw-skill-v1.0.0.zip) |
-| Hermes | [proof-of-interaction-hermes-skill-v1.0.0.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-hermes-skill-v1.0.0.zip) |
-| NanoClaw | [proof-of-interaction-nanoclaw-skill-v1.0.0.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-nanoclaw-skill-v1.0.0.zip) |
+| Claude Code | [proof-of-interaction-claude-skill-v1.0.1.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-claude-skill-v1.0.1.zip) |
+| Codex | [proof-of-interaction-codex-skill-v1.0.1.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-codex-skill-v1.0.1.zip) |
+| OpenClaw | [proof-of-interaction-openclaw-skill-v1.0.1.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-openclaw-skill-v1.0.1.zip) |
+| Hermes | [proof-of-interaction-hermes-skill-v1.0.1.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-hermes-skill-v1.0.1.zip) |
+| NanoClaw | [proof-of-interaction-nanoclaw-skill-v1.0.1.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-nanoclaw-skill-v1.0.1.zip) |
 | Smol LM Version (experimental) | [proof-of-interaction-smol-lm-skill-v1.0.0.zip](https://github.com/cyberphysicsai/proof-of-interaction/raw/main/downloads/proof-of-interaction-smol-lm-skill-v1.0.0.zip) |
 
 The **Smol LM Version** is an experimental controller packet for tiny or
@@ -137,7 +137,7 @@ Copy that folder into my Codex skills directory as proof-of-interaction. Inside 
 ```
 
 The current Codex bundle is also mirrored in `downloads/` as
-`proof-of-interaction-codex-skill-v1.0.0.zip`. After installing hooks, open `/hooks`
+`proof-of-interaction-codex-skill-v1.0.1.zip`. After installing hooks, open `/hooks`
 in Codex to review and trust the new command hooks, then restart or start a
 new session.
 

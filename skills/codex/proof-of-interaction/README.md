@@ -19,7 +19,6 @@ Restart or refresh Codex so the skill list updates. Initialize a fresh chain
 inside the copied bundle:
 
 ```bash
-cd ~/.codex/skills/proof-of-interaction
 python3 timechain.py init --name Codex
 python3 timechain.py verify
 ```
@@ -94,9 +93,9 @@ Install the Codex skill from this repository:
 https://github.com/cyberphysicsai/proof-of-interaction/archive/refs/heads/main.zip
 
 Use only this folder from the ZIP:
-proof-of-interaction-main/skills/codex/proof-of-interaction
+skills/codex/proof-of-interaction
 
-Copy that folder into my Codex skills directory as proof-of-interaction. Inside the installed folder, run python3 timechain.py init --name Codex to initialize my fresh chain, then python3 timechain.py verify to check it.
+Copy that folder into my Codex skills directory as proof-of-interaction, then run python3 timechain.py verify inside it to verify the install.
 ```
 
 Then ask Codex:

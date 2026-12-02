@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Calibrators registry (v1.0.0) — every heuristic constant gets an OWNER.
+Calibrators registry (v3.15) — every heuristic constant gets an OWNER.
 
 The fourth self-audit's unifying finding: 12k+ telemetry events and almost none
 of them change behavior — thresholds are hand-set and orphaned. This module is

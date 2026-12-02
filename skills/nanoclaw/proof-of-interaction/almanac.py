@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Almanac — the calendar organ : resolve RELATIVE time expressions
+Almanac — the calendar organ (V4 Phase 2): resolve RELATIVE time expressions
 ("last Tuesday", "two weeks ago", "a couple of days ago") against an anchor
 date, into a concrete [from, to] day window.
 
