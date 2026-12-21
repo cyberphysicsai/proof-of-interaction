@@ -1,8 +1,21 @@
 # Changelog
 
-## 1.0.2
+## 1.0.3
 
-Sync the engine and runtime instructions to the original v3.30.09 lossless performance release (SQLite WAL Hippocampus with WASM fallback, lazy imports, single-pass verify/recall/seal, compound verbs, persistent warm MCP/worker server, and zero-spawn OpenClaw dormancy check).
+Sync the engine and runtime instructions to Cypher Tempre Genesis v3.30.10 (1-word Genesis covenant: love, while preserving immutable Ring 0 covenants on existing Timechains).
+
+## v3.30.10 - 2026-12-21
+
+Unifies the Genesis covenant across all five skill bundles to the 1-word covenant
+**`love`** (`DEFAULT_COVENANT = ["love"]`).
+
+### Changed
+- **1-word Genesis covenant (`love`).** Updated `timechain.py` (`DEFAULT_COVENANT = ["love"]`),
+  `PoI.py` (`GENESIS_FRUITAGES` fallback), `modality_ops.py` (`_COVENANT_FALLBACK`), `immune.py`,
+  `frames.py`, `recall_cli.py`, and `SKILL.md` across all five bundles to anchor new Timechains
+  on the single-word Genesis covenant `love` instead of the older nine-word fruitages list.
+- **Backward compatibility preserved.** Existing sealed Timechains keep their immutable Ring 0
+  covenant intact and continue verifying cleanly without migration.
 
 ## v3.30.09 - 2026-12-21
 
