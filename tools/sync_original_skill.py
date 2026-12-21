@@ -11,10 +11,10 @@ import tarfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
-UPSTREAM_COMMIT = "73c5013f654979b26dc10bbec58d834d976f3c34"
+UPSTREAM_COMMIT = "329f76f8bc83fdd935022a5a9c10194fe2f06883"
 UPSTREAM_SKILL = "cypher-tempre-self-model"
 SKILL = "proof-of-interaction"
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 RUNTIMES = ("claude", "codex", "hermes", "nanoclaw", "openclaw")
 BRANDING = (
     ("github.com/cyberphysicsai/cypher-tempre-genesis", "github.com/cyberphysicsai/proof-of-interaction"),
@@ -61,7 +61,9 @@ def project_file(source_path: PurePosixPath, data: bytes) -> tuple[PurePosixPath
     if source_path.name == "CHANGELOG.md":
         heading, rest = text.split("\n", maxsplit=1)
         text = (f"{heading}\n\n## {VERSION}\n\n"
-                "Sync the engine and runtime instructions to the original v3.30.08 release.\n"
+                "Sync the engine and runtime instructions to the original v3.30.09 lossless performance release "
+                "(SQLite WAL Hippocampus with WASM fallback, lazy imports, single-pass verify/recall/seal, "
+                "compound verbs, persistent warm MCP/worker server, and zero-spawn OpenClaw dormancy check).\n"
                 f"{rest}")
     return target, text.encode("utf-8")
 

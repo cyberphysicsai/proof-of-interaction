@@ -26,21 +26,21 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parent.parent / "skills" / "claude" / "proof-of-interaction"
 sys.path.insert(0, str(SKILL))
 
-MODULES = ["timechain", "PoI", "recall", "cambium", "immune", "continuum",
+MODULES = ["_accel", "timechain", "PoI", "recall", "cambium", "immune", "continuum",
            "chronosynaptic", "telemetry", "dormancy", "replay", "dream",
            "learner", "lens", "extractor", "hippocampus", "epochs", "doctor",
            "modality_ops", "faculties", "guard", "task", "policy", "bench",
            "consensus", "embed", "almanac", "operators", "audit", "router",
            "conjecture", "autobiography", "watchdog", "calibrators",
            "recall_core", "recall_query", "recall_evidence", "recall_cli",
-           "encoding_recovery", "registry_store"]
+           "encoding_recovery", "registry_store", "ct_mcp"]
 
 CLI = ["timechain", "PoI", "recall", "cambium", "immune", "continuum",
        "chronosynaptic", "telemetry", "dormancy", "replay", "dream",
        "learner", "lens", "extractor", "hippocampus", "epochs", "doctor",
        "guard", "task", "bench", "almanac", "audit", "router",
        "conjecture", "autobiography", "watchdog", "calibrators",
-       "encoding_recovery"]
+       "encoding_recovery", "ct_mcp"]
 
 PASS, FAIL = [], []
 
